@@ -1,0 +1,18 @@
+const router = require("express").Router();
+const { protect, adminOnly } = require("../middleware/authMiddleware");
+const catalog = require("../controllers/catalogController");
+const admin = require("../controllers/adminController");
+router.use(protect, adminOnly);
+router.post("/products", catalog.createProduct);
+router.patch("/products/:id", catalog.updateProduct);
+router.delete("/products/:id", catalog.unpublishProduct);
+router.patch("/variants/:id/stock", catalog.setVariantStock);
+router.get("/dashboard", admin.dashboard);
+router.get("/orders", admin.listOrders);
+router.patch("/orders/:id/status", admin.updateOrderStatus);
+router.get("/inventory/alerts", admin.inventoryAlerts);
+router.get("/customers", admin.customers);
+router.post("/coupons", admin.createCoupon);
+router.patch("/coupons/:code", admin.updateCoupon);
+router.get("/audit-log", admin.auditLogs);
+module.exports = router;
