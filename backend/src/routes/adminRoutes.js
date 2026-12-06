@@ -12,6 +12,7 @@ router.get("/orders", admin.listOrders);
 router.patch("/orders/:id/status", admin.updateOrderStatus);
 router.get("/inventory/alerts", admin.inventoryAlerts);
 router.get("/customers", admin.customers);
+router.get("/coupons", admin.listCoupons);
 router.post("/coupons", admin.createCoupon);
 router.patch("/coupons/:code", admin.updateCoupon);
 router.get("/audit-log", admin.auditLogs);

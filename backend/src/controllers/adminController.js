@@ -347,12 +347,28 @@ const auditLogs = asyncHandler(async (req, res) => {
   });
 });
 
+
+// GET /api/v1/admin/coupons
+const listCoupons = asyncHandler(async (req, res) => {
+  const coupons = await Coupon.find()
+    .sort({ createdAt: -1 })
+    .limit(100);
+
+  res.json({
+    success: true,
+    count: coupons.length,
+    coupons,
+  });
+});
+
+
 module.exports = {
   dashboard,
   listOrders,
   updateOrderStatus,
   inventoryAlerts,
   customers,
+  listCoupons,
   createCoupon,
   updateCoupon,
   auditLogs,
