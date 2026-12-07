@@ -13,7 +13,6 @@ export default function HomePage() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    // Check whether user is logged in
     const savedUser = localStorage.getItem("user");
 
     if (savedUser) {
@@ -24,7 +23,6 @@ export default function HomePage() {
       }
     }
 
-    // Fetch featured products
     async function fetchProducts() {
       try {
         const response = await fetch(`${API_URL}/products`);
@@ -39,7 +37,11 @@ export default function HomePage() {
           ? data
           : data.products || data.data || [];
 
-        setProducts(allProducts.filter((p) => p.isActive !== false).slice(0, 4));
+        setProducts(
+          allProducts
+            .filter((product) => product.isActive !== false)
+            .slice(0, 4)
+        );
       } catch (error) {
         console.error("Product loading error:", error);
       } finally {
@@ -91,10 +93,7 @@ export default function HomePage() {
                 <Link href="/account" className="font-medium hover:text-gray-500">
                   My Account
                 </Link>
-                <button
-                  onClick={handleLogout}
-                  className="text-gray-600 hover:text-black"
-                >
+                <button onClick={handleLogout} className="text-gray-600 hover:text-black">
                   Logout
                 </button>
               </>
@@ -107,7 +106,7 @@ export default function HomePage() {
                   href="/register"
                   className="rounded-lg bg-black px-4 py-2 text-white hover:bg-gray-800"
                 >
-                  Register
+                  Get Started
                 </Link>
               </>
             )}
@@ -116,62 +115,128 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Customer Onboarding Hero */}
       <section className="bg-gray-100 px-6 py-24 md:py-36">
         <div className="mx-auto max-w-7xl">
+
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em]">
-            Travel Clothing
+            Welcome to MODULAR
           </p>
 
           <h1 className="max-w-3xl text-5xl font-bold leading-tight md:text-7xl">
-            Travel smarter. Pack lighter.
+            Your Journey. Your Style. Your Comfort.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-gray-600">
-            Discover versatile clothing designed to make every journey
-            comfortable, simple and practical.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-600">
+            Discover versatile travel clothing designed for comfort,
+            functionality and effortless style. Find everything you need
+            for your next journey in one place.
           </p>
 
-          <Link
-            href="/products"
-            className="mt-8 inline-block rounded-lg bg-black px-8 py-4 text-white hover:bg-gray-800"
-          >
-            Explore Collection
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href={user ? "/products" : "/register"}
+              className="rounded-lg bg-black px-8 py-4 text-white transition hover:bg-gray-800"
+            >
+              {user ? "Start Shopping" : "Create Your Account"}
+            </Link>
+
+            <Link
+              href="/products"
+              className="rounded-lg border border-black px-8 py-4 transition hover:bg-white"
+            >
+              Explore Collection
+            </Link>
+          </div>
+
+          <p className="mt-5 text-sm text-gray-500">
+            {user
+              ? "Welcome back! Explore our latest collection."
+              : "New here? Join MODULAR and discover travel-ready fashion."}
+          </p>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="mx-auto max-w-7xl px-6 py-20">
+        <div className="text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+            Getting Started
+          </p>
+          <h2 className="mt-3 text-3xl font-bold">
+            Your Shopping Journey in 3 Steps
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+            Getting started with MODULAR is simple. Follow these steps
+            to find your travel essentials.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-8 md:grid-cols-3">
+          {[
+            {
+              number: "01",
+              title: "Create Your Account",
+              description:
+                "Register with MODULAR to get started and enjoy a convenient shopping experience.",
+            },
+            {
+              number: "02",
+              title: "Explore Collections",
+              description:
+                "Browse our travel clothing collections and choose products that match your style.",
+            },
+            {
+              number: "03",
+              title: "Place Your Order",
+              description:
+                "Add your favourite products to your cart and proceed to checkout.",
+            },
+          ].map((step) => (
+            <div key={step.number} className="rounded-xl border p-8">
+              <p className="text-4xl font-bold text-gray-300">
+                {step.number}
+              </p>
+              <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
+              <p className="mt-3 leading-relaxed text-gray-600">
+                {step.description}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Categories */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <h2 className="mb-3 text-3xl font-bold">Explore Collections</h2>
-        <p className="mb-8 text-gray-600">
-          Find travel-ready clothing for everyone.
-        </p>
+      <section className="bg-gray-50 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-3 text-3xl font-bold">Explore Collections</h2>
+          <p className="mb-8 text-gray-600">
+            Find travel-ready clothing for everyone.
+          </p>
 
-        <div className="grid gap-6 md:grid-cols-3">
-
-          {[
-            { name: "Men", audience: "men" },
-            { name: "Women", audience: "women" },
-            { name: "Junior", audience: "junior" },
-          ].map((category) => (
-            <Link
-              key={category.audience}
-              href={`/products?audience=${category.audience}`}
-              className="flex min-h-64 items-end rounded-xl bg-gray-200 p-8 transition hover:bg-gray-300"
-            >
-              <div>
-                <h3 className="text-3xl font-bold">{category.name}</h3>
-                <p className="mt-2 text-sm">Explore Collection →</p>
-              </div>
-            </Link>
-          ))}
-
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              { name: "Men", audience: "men" },
+              { name: "Women", audience: "women" },
+              { name: "Junior", audience: "junior" },
+            ].map((category) => (
+              <Link
+                key={category.audience}
+                href={`/products?audience=${category.audience}`}
+                className="flex min-h-64 items-end rounded-xl bg-gray-200 p-8 transition hover:bg-gray-300"
+              >
+                <div>
+                  <h3 className="text-3xl font-bold">{category.name}</h3>
+                  <p className="mt-2 text-sm">Explore Collection →</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Featured Products */}
-      <section className="bg-gray-50 px-6 py-20">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
 
           <div className="mb-8 flex items-center justify-between">
@@ -184,13 +249,15 @@ export default function HomePage() {
           {loading ? (
             <p>Loading products...</p>
           ) : products.length === 0 ? (
-            <p className="text-gray-600">No products available right now.</p>
+            <p className="text-gray-600">
+              No products available right now.
+            </p>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((product) => (
                 <Link
                   key={product._id}
-                  href={`/products/${product.slug}`}
+                  href={`/products/${product.slug || product._id}`}
                   className="overflow-hidden rounded-xl border bg-white transition hover:shadow-lg"
                 >
                   <div className="flex h-72 items-center justify-center bg-gray-100">
@@ -227,38 +294,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <h2 className="mb-10 text-center text-3xl font-bold">
-          Designed for Your Journey
-        </h2>
+      {/* Why Choose Modular */}
+      <section className="bg-gray-50 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
 
-        <div className="grid gap-8 text-center md:grid-cols-3">
-          <div>
-            <h3 className="text-xl font-semibold">Comfort First</h3>
-            <p className="mt-3 text-gray-600">
-              Clothing designed with everyday comfort in mind.
+          <div className="text-center">
+            <h2 className="text-3xl font-bold">
+              Why Choose MODULAR?
+            </h2>
+            <p className="mt-4 text-gray-600">
+              Clothing designed to make every journey more comfortable.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-xl font-semibold">Versatile Style</h3>
-            <p className="mt-3 text-gray-600">
-              Practical styles for different travel occasions.
-            </p>
-          </div>
+          <div className="mt-12 grid gap-8 text-center md:grid-cols-3">
+            <div className="rounded-xl bg-white p-8">
+              <h3 className="text-xl font-semibold">Comfort First</h3>
+              <p className="mt-3 text-gray-600">
+                Clothing designed with everyday comfort in mind.
+              </p>
+            </div>
 
-          <div>
-            <h3 className="text-xl font-semibold">Travel Ready</h3>
-            <p className="mt-3 text-gray-600">
-              Explore clothing made for life on the move.
-            </p>
+            <div className="rounded-xl bg-white p-8">
+              <h3 className="text-xl font-semibold">Versatile Style</h3>
+              <p className="mt-3 text-gray-600">
+                Practical styles for different travel occasions.
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-white p-8">
+              <h3 className="text-xl font-semibold">Travel Ready</h3>
+              <p className="mt-3 text-gray-600">
+                Explore clothing made for life on the move.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* Customer Call To Action */}
+      <section className="bg-black px-6 py-20 text-center text-white">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold md:text-5xl">
+            Ready for Your Next Journey?
+          </h2>
+
+          <p className="mt-5 text-gray-300">
+            Join MODULAR and discover clothing that moves with you.
+            Start exploring our collection today.
+          </p>
+
+          <Link
+            href={user ? "/products" : "/register"}
+            className="mt-8 inline-block rounded-lg bg-white px-8 py-4 font-semibold text-black transition hover:bg-gray-200"
+          >
+            {user ? "Explore Products" : "Join MODULAR Today"}
+          </Link>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="bg-black px-6 py-10 text-white">
+      <footer className="bg-gray-950 px-6 py-10 text-white">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 md:flex-row">
           <div>
             <h2 className="text-2xl font-bold tracking-widest">MODULAR</h2>
@@ -273,6 +369,10 @@ export default function HomePage() {
             <Link href="/register">Register</Link>
             <Link href="/cart">Cart</Link>
           </div>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-7xl border-t border-gray-800 pt-5 text-sm text-gray-500">
+          © 2026 MODULAR. All rights reserved.
         </div>
       </footer>
 
